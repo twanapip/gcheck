@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use gcheck in your work, please cite it as below."
+title: "gcheck: check that genomics input files agree with each other"
+type: software
+authors:
+  - alias: twanapip
+version: 0.4.2
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/twanapip/gcheck"
+url: "https://pypi.org/project/gcheck/"
+abstract: >-
+  gcheck compares the input files of a genomics analysis (FASTA, GTF/GFF,
+  BED, VCF/BCF and BAM/SAM/CRAM) with the reference genome and reports
+  mismatched chromosome names, wrong genome versions, shifted coordinates,
+  incomplete annotations and damaged files before an analysis is run.
+keywords:
+  - bioinformatics
+  - genomics
+  - reference genome
+  - quality control
+  - validation

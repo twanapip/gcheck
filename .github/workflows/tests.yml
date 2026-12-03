@@ -1,0 +1,27 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04]
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: macos-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: samtools, bgzip, bcftools (optional tools the tests use when present)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y samtools tabix bcftools
+      - run: pip install .
+      - run: gcheck --version
+      - name: unit tests against the installed package
+        run: |
+          mkdir t && cp test_gcheck.py t/ && cd t
+          python -W error::ResourceWarning -m unittest -v test_gcheck

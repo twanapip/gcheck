@@ -1,0 +1,21 @@
+name: New check or feature
+description: Suggest a mistake gcheck should catch, or another improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What mistake should gcheck catch?
+      description: Describe it and how it shows up in real files.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: What goes wrong when it isn't caught?
+      description: Which tools fail or give wrong results?
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A few lines from real files that show the problem, if you can share them.

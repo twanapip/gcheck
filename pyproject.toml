@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcheck"
+dynamic = ["version"]
+description = "Check that FASTA, GTF/GFF, BED, VCF and BAM/SAM/CRAM files agree with each other before an analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "twanapip" }]
+dependencies = []
+keywords = ["bioinformatics", "genomics", "fasta", "gtf", "gff", "bed", "vcf", "bam", "validation", "reference genome"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+[project.urls]
+Homepage = "https://github.com/twanapip/gcheck"
+Source = "https://github.com/twanapip/gcheck"
+Issues = "https://github.com/twanapip/gcheck/issues"
+
+[project.scripts]
+gcheck = "gcheck:cli"
+
+[tool.setuptools]
+packages = ["gcheck"]
+
+[tool.setuptools.package-data]
+gcheck = ["builds.tsv"]
+
+[tool.setuptools.dynamic]
+version = { attr = "gcheck.__version__" }

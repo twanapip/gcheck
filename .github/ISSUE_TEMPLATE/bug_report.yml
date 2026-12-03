@@ -1,0 +1,42 @@
+name: Bug report
+description: gcheck crashed, missed a problem, or reported a problem that isn't there
+labels: [bug]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options:
+        - It reported an error on files that are fine (false alarm)
+        - It missed a real problem
+        - It crashed or printed a Python traceback
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: gcheck version
+      description: Output of `gcheck --version`
+      placeholder: gcheck 0.4.1
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The command you ran and everything it printed.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files involved
+      description: Which kinds of files (e.g. "hg38 FASTA + GENCODE v45 GTF"), where they came from, and a few example lines if you can share them. Please don't attach private or patient data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
